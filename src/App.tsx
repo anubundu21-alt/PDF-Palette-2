@@ -1,11 +1,10 @@
 import { Toaster } from "@/components/ui/toaster";
-import CookieConsent from "@/components/CookieConsent";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "next-themes";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Navigate, Routes, Route, useLocation } from "react-router-dom";
-import { Suspense, lazy, useEffect, useRef } from "react";
+import { Suspense, lazy } from "react";
 import Index from "./pages/Index";
 import Navbar from "@/components/Navbar";
 import ScrollToTop from "./components/ScrollToTop";
@@ -42,13 +41,6 @@ const queryClient = new QueryClient();
 const RoutedContent = () => {
   const location = useLocation();
 
-  // Meta Pixel: index.html tracks the first PageView; report client-side navigations too.
-  const firstPath = useRef(true);
-  useEffect(() => {
-    if (firstPath.current) { firstPath.current = false; return; }
-    (window as unknown as { fbq?: (...a: unknown[]) => void }).fbq?.("track", "PageView");
-  }, [location.pathname]);
-
   return (
     <ErrorBoundary key={location.pathname}>
       <Suspense fallback={<RouteFallback />}>
@@ -81,7 +73,6 @@ const App = () => (
         <BrowserRouter>
           <ScrollToTop />
           <RoutedContent />
-          <CookieConsent />
         </BrowserRouter>
       </TooltipProvider>
     </ThemeProvider>
