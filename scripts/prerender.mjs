@@ -313,10 +313,13 @@ function guideBody(guide) {
     `<p>By ${esc(guide.author)} · ${esc(guide.published)} · ${guide.readMinutes} min read</p>` +
     guide.sections
       .map(
-        (s) =>
+        (s, i) =>
           (s.heading ? `<h2>${esc(s.heading)}</h2>` : "") +
           (s.paragraphs ?? []).map((p) => `<p>${esc(p)}</p>`).join("") +
-          (s.list ? `<ul>${s.list.map((li) => `<li>${esc(li)}</li>`).join("")}</ul>` : "")
+          (s.list ? `<ul>${s.list.map((li) => `<li>${esc(li)}</li>`).join("")}</ul>` : "") +
+          (i === 0 && guide.image
+            ? `<img src="${esc(guide.image)}" alt="${esc(guide.imageAlt ?? "")}" width="920" height="700" />`
+            : "")
       )
       .join("") +
     `<h2>More guides</h2>` +
@@ -337,6 +340,7 @@ function guideGraph(guide) {
     url,
     mainEntityOfPage: url,
     datePublished: guide.published,
+    ...(guide.image ? { image: `${siteUrl}${guide.image}` } : {}),
     author: { "@type": "Organization", name: guide.author },
     publisher: { "@type": "Organization", name: SITE_NAME, url: siteUrl },
   };

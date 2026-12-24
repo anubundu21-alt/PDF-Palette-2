@@ -32,6 +32,19 @@ const Guide = () => {
               ))}
             </ul>
           )}
+          {i === 0 && guide.image && (
+            <figure className="mt-6">
+              <img
+                src={guide.image}
+                alt={guide.imageAlt ?? ""}
+                width={920}
+                height={700}
+                loading="lazy"
+                className="w-full rounded-xl border border-border"
+              />
+              <figcaption className="mt-2 text-sm text-muted-foreground">{guide.imageAlt}</figcaption>
+            </figure>
+          )}
         </section>
       ))}
       {guideTools.length > 0 && (

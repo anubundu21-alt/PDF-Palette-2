@@ -1,6 +1,8 @@
 [
   {
     "slug": "why-pdf-to-word-breaks-tables",
+    "image": "/guides/why-pdf-to-word-breaks-tables.webp",
+    "imageAlt": "PDFRobin PDF to Word tool with a report PDF ready to convert",
     "title": "Why PDF to Word Breaks Tables (and How to Get Clean Ones)",
     "description": "A PDF has no tables, only text placed at coordinates. Here is why converted tables fall apart in Word, and what to do about it.",
     "author": "PDFRobin Team",
@@ -54,6 +56,8 @@
   },
   {
     "slug": "how-to-shrink-a-pdf-for-email",
+    "image": "/guides/how-to-shrink-a-pdf-for-email.webp",
+    "imageAlt": "PDFRobin Compress PDF tool showing the Low, Recommended and Extreme compression levels",
     "title": "How to Shrink a PDF So It Fits in an Email",
     "description": "Most email services cap attachments at 20 to 25 MB. Here is what makes PDFs large and how to choose the right compression level.",
     "author": "PDFRobin Team",
@@ -106,6 +110,8 @@
   },
   {
     "slug": "how-to-sign-a-pdf-without-printing",
+    "image": "/guides/how-to-sign-a-pdf-without-printing.webp",
+    "imageAlt": "PDFRobin Sign PDF editor with a rental agreement open and the signature panel on the right",
     "title": "How to Sign a PDF Without Printing It",
     "description": "Print, sign, scan, send is slow and produces a blurry file. Here is how to add a clean signature to a PDF directly in your browser.",
     "author": "PDFRobin Team",
@@ -156,6 +162,8 @@
   },
   {
     "slug": "how-to-make-a-scanned-pdf-searchable",
+    "image": "/guides/how-to-make-a-scanned-pdf-searchable.webp",
+    "imageAlt": "PDFRobin OCR PDF tool with a PDF ready for text recognition",
     "title": "How to Make a Scanned PDF Searchable",
     "description": "A scanned PDF is a picture of text. OCR adds a hidden text layer so you can search, select and copy. Here is how to get good results.",
     "author": "PDFRobin Team",
@@ -202,6 +210,8 @@
   },
   {
     "slug": "how-to-merge-pdfs-in-the-right-order",
+    "image": "/guides/how-to-merge-pdfs-in-the-right-order.webp",
+    "imageAlt": "PDFRobin Merge PDF tool with three files listed and arrows to change their order",
     "title": "How to Merge PDFs in the Right Order",
     "description": "Combining files is easy; getting every page in the right order the first time takes a little planning. A practical checklist.",
     "author": "PDFRobin Team",

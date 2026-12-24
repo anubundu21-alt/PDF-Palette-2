@@ -13,6 +13,9 @@ export interface Guide {
   author: string;
   published: string;
   readMinutes: number;
+  /** Screenshot of the tool, served from public/guides/. */
+  image?: string;
+  imageAlt?: string;
   /** Tool routes this guide is about; drives "Related guides" on tool pages. */
   tools: string[];
   sections: GuideSection[];
