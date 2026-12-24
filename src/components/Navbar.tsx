@@ -52,6 +52,11 @@ const Navbar = () => {
                 Compress PDF
               </Button>
             </Link>
+            <Link to="/guides">
+              <Button variant="ghost" size="sm">
+                Guides
+              </Button>
+            </Link>
 
             <NavigationMenu>
               <NavigationMenuList>
@@ -149,6 +154,13 @@ const Navbar = () => {
                 onClick={() => setIsOpen(false)}
               >
                 Compress PDF
+              </Link>
+              <Link
+                to="/guides"
+                className="block rounded-lg px-3 py-2 hover:bg-muted"
+                onClick={() => setIsOpen(false)}
+              >
+                Guides
               </Link>
 
               <Accordion type="single" collapsible>

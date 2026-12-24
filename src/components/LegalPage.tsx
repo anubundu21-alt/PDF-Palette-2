@@ -9,10 +9,14 @@ interface LegalPageProps {
   title: string;
   description?: string;
   updated?: string;
+  /** Extra breadcrumb between Home and this page, e.g. Guides. */
+  parent?: { to: string; label: string };
+  /** Line under the title, e.g. author and reading time. */
+  byline?: ReactNode;
   children: ReactNode;
 }
 
-const LegalPage = ({ title, description, updated, children }: LegalPageProps) => {
+const LegalPage = ({ title, description, updated, parent, byline, children }: LegalPageProps) => {
   useSeo({
     title: `${title} | PDFRobin`,
     description: description ?? DEFAULT_DESCRIPTION,
@@ -27,6 +31,14 @@ const LegalPage = ({ title, description, updated, children }: LegalPageProps) =>
             Home
           </Link>
           <ChevronRight className="h-4 w-4 shrink-0" />
+          {parent && (
+            <>
+              <Link to={parent.to} className="hover:text-foreground transition-colors">
+                {parent.label}
+              </Link>
+              <ChevronRight className="h-4 w-4 shrink-0" />
+            </>
+          )}
           <span className="text-foreground">{title}</span>
         </nav>
         <header className="mb-10">
@@ -34,6 +46,7 @@ const LegalPage = ({ title, description, updated, children }: LegalPageProps) =>
           {updated && (
             <p className="mt-2 text-sm text-zinc-800 dark:text-foreground">Last updated: {updated}</p>
           )}
+          {byline && <p className="mt-2 text-sm text-muted-foreground">{byline}</p>}
         </header>
         <article className="space-y-8 text-zinc-800 dark:text-foreground leading-relaxed [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-zinc-800 dark:[&_h2]:text-foreground [&_h2]:mt-2 [&_p]:mt-3 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-2 [&_a]:text-primary [&_a]:underline-offset-4 hover:[&_a]:underline">
           {children}

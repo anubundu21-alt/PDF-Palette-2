@@ -80,6 +80,11 @@ const Footer = () => {
                 </Link>
               </li>
               <li>
+                <Link to="/guides" className="hover:text-foreground transition-colors">
+                  Guides
+                </Link>
+              </li>
+              <li>
                 <Link to="/privacy" className="hover:text-foreground transition-colors">
                   Privacy Policy
                 </Link>

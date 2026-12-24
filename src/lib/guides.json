@@ -1,0 +1,254 @@
+[
+  {
+    "slug": "why-pdf-to-word-breaks-tables",
+    "title": "Why PDF to Word Breaks Tables (and How to Get Clean Ones)",
+    "description": "A PDF has no tables, only text placed at coordinates. Here is why converted tables fall apart in Word, and what to do about it.",
+    "author": "PDFRobin Team",
+    "published": "2026-12-24",
+    "readMinutes": 6,
+    "tools": ["/pdf-to-word", "/pdf-to-excel", "/ocr-pdf"],
+    "sections": [
+      {
+        "paragraphs": [
+          "You convert a PDF report to Word, open it, and the neat table from page four has turned into a jumble: columns that wrap into each other, numbers floating in text boxes, or a single cell holding a whole row. It feels like the converter failed. Usually it did exactly what it could with what the PDF gave it.",
+          "This guide explains what is actually inside a PDF table, why rebuilding it is hard, and the practical steps that give you a clean, editable table most of the time."
+        ]
+      },
+      {
+        "heading": "A PDF does not contain tables",
+        "paragraphs": [
+          "Word, Excel and Google Docs store a table as a table: rows, cells, and the text inside each cell. A PDF stores none of that. It stores instructions like \"draw the text 1,240 at this x and y position\" and \"draw a line from here to there\". The grid you see is just lines and text that happen to line up.",
+          "So a converter has to guess. It looks at where each piece of text sits, finds the ruled lines or the white gaps between columns, and decides which words belong together in one cell. When the layout is regular, that guess is easy. When it is not, the guess goes wrong."
+        ]
+      },
+      {
+        "heading": "The layouts that cause trouble",
+        "list": [
+          "Tables without borders. With no lines to follow, the converter must rely on gaps between columns. Narrow gaps or right-aligned numbers make columns run together.",
+          "Merged cells. A heading that spans three columns looks, to the converter, like text that belongs to none of them.",
+          "Text that wraps inside a cell. Two lines in one cell can look like two separate rows.",
+          "Tables that continue onto the next page. Each page is converted separately, so the repeated header and the split rows become two tables.",
+          "Scanned pages. A scan is a picture. There is no text to place into cells at all until the page has been through OCR."
+        ]
+      },
+      {
+        "heading": "How to get a cleaner result",
+        "paragraphs": [
+          "Start by checking what kind of PDF you have. Try selecting a word in your PDF viewer. If you can highlight text, the PDF has a text layer and can be converted directly. If the whole page highlights as one block, or nothing highlights, it is a scan."
+        ],
+        "list": [
+          "For a scan, run OCR PDF first so the page gets real, selectable text, then convert the OCR output.",
+          "If the table is mostly numbers you want to calculate with, use PDF to Excel instead of PDF to Word. A spreadsheet is a better home for tabular data, and the column detection is aimed at exactly that job.",
+          "If you only need one table from a long report, use Extract Pages to pull out just those pages first. A smaller, simpler file gives the converter less to get wrong.",
+          "After converting, fix the structure before the formatting. In Word, select the broken area and use Insert, then Table, then Convert Text to Table, choosing tabs as the separator. That often repairs a table in one step."
+        ]
+      },
+      {
+        "heading": "When to stop fixing and retype",
+        "paragraphs": [
+          "If a table is small, heavily merged, or rotated, retyping it can be faster than repairing it. A five-row table with merged headers takes a couple of minutes to rebuild by hand, and the result will be cleaner than any automatic repair.",
+          "For large tables, the PDF to Excel route followed by a quick tidy-up is nearly always the quickest path to data you can trust. Whatever route you take, check the totals against the original PDF before you send the document on."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "how-to-shrink-a-pdf-for-email",
+    "title": "How to Shrink a PDF So It Fits in an Email",
+    "description": "Most email services cap attachments at 20 to 25 MB. Here is what makes PDFs large and how to choose the right compression level.",
+    "author": "PDFRobin Team",
+    "published": "2026-12-24",
+    "readMinutes": 5,
+    "tools": ["/compress-pdf", "/split-pdf", "/remove-pages"],
+    "sections": [
+      {
+        "paragraphs": [
+          "Gmail and Outlook both refuse attachments above roughly 20 to 25 MB, and many job portals and government forms set the limit far lower, sometimes 2 MB or even 1 MB. A scanned contract or a photo-heavy report passes those limits easily. The good news is that most large PDFs can be made several times smaller without anyone noticing a difference."
+        ]
+      },
+      {
+        "heading": "What makes a PDF big",
+        "paragraphs": [
+          "Text takes up almost no space. A 300-page novel with no pictures is often under 2 MB. What makes a PDF heavy is images: scanned pages, photos, and charts saved as pictures. A phone scan of a single page can easily be 2 to 5 MB, because the camera captures far more detail than a printed page needs.",
+          "Compression works mainly by re-saving those images at a sensible resolution. A page scanned at 600 DPI and brought down to 200 DPI still reads perfectly on screen and prints cleanly, but the image data shrinks dramatically."
+        ]
+      },
+      {
+        "heading": "Choosing a compression level",
+        "paragraphs": [
+          "Compress PDF on PDFRobin offers three levels. Pick based on where the file is going, not on how small you can make it."
+        ],
+        "list": [
+          "Low (300 DPI): near-lossless. Use it for documents that will be printed professionally, or where fine detail such as small print in a drawing must stay sharp.",
+          "Recommended (200 DPI): the best balance for almost everything, including email, uploads, and normal printing. Start here.",
+          "Extreme (100 DPI): the smallest file. Good for strict upload limits and on-screen reading. Small text in scans can become soft, so check the result before you send it."
+        ]
+      },
+      {
+        "heading": "When compression is not enough",
+        "paragraphs": [
+          "If a file is still too large after compressing, the next step is to send less of it."
+        ],
+        "list": [
+          "Remove pages the recipient does not need, such as blank scan backs, cover sheets, or appendices.",
+          "Split a long document into parts and send them in separate emails, labelled \"part 1 of 3\" and so on.",
+          "If the file is already mostly text, compression will save little. In that case the size usually comes from embedded fonts or a single large image, and removing that page is the practical fix."
+        ]
+      },
+      {
+        "heading": "Check before you send",
+        "paragraphs": [
+          "Open the compressed file and zoom in on the smallest text and any signatures. If they are still clear, you are done. If not, go back one level. It is always better to send a slightly larger file than one the recipient has to ask you to send again.",
+          "Compress PDF runs in your browser, so the file is processed on your own device and nothing is kept afterwards. That matters when the PDF is a payslip, a medical letter or a signed contract."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "how-to-sign-a-pdf-without-printing",
+    "title": "How to Sign a PDF Without Printing It",
+    "description": "Print, sign, scan, send is slow and produces a blurry file. Here is how to add a clean signature to a PDF directly in your browser.",
+    "author": "PDFRobin Team",
+    "published": "2026-12-24",
+    "readMinutes": 5,
+    "tools": ["/sign-pdf", "/fill-forms", "/flatten-pdf"],
+    "sections": [
+      {
+        "paragraphs": [
+          "A rental agreement, a job offer, a school permission slip: someone sends a PDF and asks you to sign and return it today. The old routine is to print it, sign with a pen, scan or photograph it, and email the result. It takes ten minutes if the printer works, and the scan usually comes back grey and crooked.",
+          "You can skip all of that and place a clean signature on the PDF itself in about a minute."
+        ]
+      },
+      {
+        "heading": "Three ways to create your signature",
+        "paragraphs": [
+          "Sign PDF on PDFRobin lets you make a signature in whichever way suits you."
+        ],
+        "list": [
+          "Draw it with a mouse, trackpad, or finger on a phone. This looks most like your real signature, and a finger on a phone screen usually gives a smoother line than a mouse.",
+          "Type your name and pick a handwriting-style font. Quick and always neat, and accepted for most everyday agreements.",
+          "Upload an image of your real ink signature. Sign a blank sheet of white paper with a dark pen, photograph it in good light, and crop it tightly. This gives the most authentic result and you can reuse the image next time."
+        ]
+      },
+      {
+        "heading": "Placing it on the page",
+        "list": [
+          "Upload the PDF and scroll to the signature line.",
+          "Drag your signature onto the line and resize it so it fits the space, roughly the height of two lines of text.",
+          "Add the date or your initials where the document asks for them. Many contracts want initials at the bottom of every page.",
+          "Download the signed PDF and open it once to check that everything sits where you expect."
+        ]
+      },
+      {
+        "heading": "Forms with fields",
+        "paragraphs": [
+          "If the PDF has boxes you can type into, such as name, address and date, fill those first with Fill PDF Forms, then sign. When you are finished, Flatten PDF turns the filled fields and signature into a fixed part of the page, so nobody can accidentally change them later."
+        ]
+      },
+      {
+        "heading": "Is a signature like this legally valid?",
+        "paragraphs": [
+          "In many countries, including under the US ESIGN Act and the EU eIDAS regulation, a simple electronic signature like this is valid for most everyday agreements, such as leases, offer letters and consent forms. Some documents, such as certain property deeds, wills, or notarised papers, need a specific type of signature or a witness. If the document is high-stakes, ask the sender what they accept. This guide is general information, not legal advice.",
+          "Sign PDF works in your browser, so your signature and the document stay on your device."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "how-to-make-a-scanned-pdf-searchable",
+    "title": "How to Make a Scanned PDF Searchable",
+    "description": "A scanned PDF is a picture of text. OCR adds a hidden text layer so you can search, select and copy. Here is how to get good results.",
+    "author": "PDFRobin Team",
+    "published": "2026-12-24",
+    "readMinutes": 6,
+    "tools": ["/ocr-pdf", "/extract-text", "/pdf-to-word"],
+    "sections": [
+      {
+        "paragraphs": [
+          "You press Ctrl+F in a 40-page scanned contract to find the termination clause, and the viewer finds nothing. The words are right there on screen, but to the computer each page is a photograph. Optical character recognition, or OCR, fixes that by reading the image and adding real text behind it."
+        ]
+      },
+      {
+        "heading": "How to tell if your PDF needs OCR",
+        "paragraphs": [
+          "Open the PDF and try to select a single word with your cursor. If the word highlights on its own, the PDF already has text and does not need OCR. If you can only draw a box over the whole page, or nothing highlights at all, the page is an image and OCR will help."
+        ]
+      },
+      {
+        "heading": "What OCR actually produces",
+        "paragraphs": [
+          "A good OCR result looks identical to the original scan. The page image stays exactly as it was, and an invisible layer of text is laid over it, with each word placed where it appears on the page. That is why you can search and copy from the result while still seeing the original signatures, stamps and handwriting.",
+          "Because the text layer is invisible, OCR mistakes do not change what the page looks like. They only affect what you find when you search or copy. Always double-check copied numbers, such as account numbers or amounts, against the image."
+        ]
+      },
+      {
+        "heading": "Getting a better result",
+        "list": [
+          "Scan at 300 DPI. Lower resolutions blur small letters together; higher ones make the file bigger without improving recognition.",
+          "Keep pages straight. A tilted scan is read less accurately. Use Rotate PDF first if pages are sideways or upside down.",
+          "Prefer black-and-white or greyscale scans of plain documents. Colour adds size, not accuracy.",
+          "Expect handwriting to be read poorly. OCR is built for printed text; handwritten notes will mostly be skipped or misread.",
+          "Remove blank pages first. They take time to process and add nothing."
+        ]
+      },
+      {
+        "heading": "What to do next with the text",
+        "paragraphs": [
+          "Once the PDF is searchable, you have more options. Extract Text pulls all of the words out into a plain text file, which is handy for pasting into an email or another document. PDF to Word turns the searchable PDF into an editable document, which is the route to take if you need to change the wording rather than just find it.",
+          "OCR PDF on PDFRobin sends the file to a conversion service to do the recognition, then returns the searchable PDF. The file is used only to produce your download and is not stored."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "how-to-merge-pdfs-in-the-right-order",
+    "title": "How to Merge PDFs in the Right Order",
+    "description": "Combining files is easy; getting every page in the right order the first time takes a little planning. A practical checklist.",
+    "author": "PDFRobin Team",
+    "published": "2026-12-24",
+    "readMinutes": 5,
+    "tools": ["/merge-pdf", "/organize-pdf", "/page-numbers"],
+    "sections": [
+      {
+        "paragraphs": [
+          "Job applications, visa packs, insurance claims and tax returns often ask for \"a single PDF\". You have a CV, two certificates, a passport scan and a reference letter, all as separate files. Merging them takes seconds. Sending a pack where the passport scan sits upside down between two certificates is what makes a reviewer frown."
+        ]
+      },
+      {
+        "heading": "Plan the order before you merge",
+        "paragraphs": [
+          "If the application lists the documents it needs, use that list as your order. Reviewers tick items off in sequence, and a pack that follows their list is quicker to approve. If there is no list, a sensible default is: cover letter or form first, then identity documents, then the main document such as a CV, then supporting evidence such as certificates and references.",
+          "Rename your files before you start, for example \"01 Application form\", \"02 Passport\" and \"03 CV\". The numbers make the right order obvious while you work."
+        ]
+      },
+      {
+        "heading": "Merging",
+        "list": [
+          "Open Merge PDF and add all of your files.",
+          "Use the up and down arrows next to each file to put them in order.",
+          "Merge, then download the combined PDF.",
+          "Open the result and scroll through every page once before you send it."
+        ]
+      },
+      {
+        "heading": "Fixing pages inside the merged file",
+        "paragraphs": [
+          "Merge PDF orders whole files. If a single page is in the wrong place, sideways, or not needed, open the merged file in Organize PDF. There you can drag individual pages into a new position, rotate a scan that came out sideways, and delete blank pages. It is much faster than re-merging from scratch."
+        ]
+      },
+      {
+        "heading": "Finishing touches",
+        "list": [
+          "Add page numbers to anything longer than a few pages, so a reviewer can say \"see page 7\".",
+          "Check the file size. If the merged pack is above an upload limit, run it through Compress PDF with the Recommended level.",
+          "Give the final file a clear name, such as \"Surname - Visa application - 2026.pdf\", rather than \"merged.pdf\"."
+        ]
+      },
+      {
+        "paragraphs": [
+          "Merge PDF runs in your browser, so identity documents and certificates are combined on your own device and nothing is kept afterwards."
+        ]
+      }
+    ]
+  }
+]

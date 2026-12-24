@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { guidesForTool } from "@/lib/guides";
 import { pdfTools, type PDFTool } from "@/lib/tools";
 import type { ToolContent } from "@/lib/seo";
 import ToolCard from "@/components/ToolCard";
@@ -45,6 +46,7 @@ function Paragraphs({ text }: { text: string }) {
  */
 const ToolSeoContent = ({ tool, content }: ToolSeoContentProps) => {
   const related = relatedTools(tool);
+  const toolGuides = guidesForTool(tool.route);
   const linkedRoutes = new Set(content.internalLinks.map((l) => l.route));
   const relatedFiltered = related.filter((item) => !linkedRoutes.has(item.route));
 
@@ -102,10 +104,28 @@ const ToolSeoContent = ({ tool, content }: ToolSeoContentProps) => {
         <Paragraphs text={content.conclusion} />
       </section>
 
+      {toolGuides.length > 0 && (
+        <section className="mt-10">
+          <h2 className="text-2xl font-bold text-black dark:text-foreground">Related guides</h2>
+          <ul className={`mt-4 list-disc space-y-2 pl-5 ${bodyText}`}>
+            {toolGuides.map((g) => (
+              <li key={g.slug}>
+                <Link
+                  to={`/guides/${g.slug}`}
+                  className="font-medium text-primary underline-offset-4 hover:underline"
+                >
+                  {g.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {content.internalLinks.length > 0 && (
         <section className="mt-10">
           <h2 className="text-2xl font-bold text-black dark:text-foreground">
-            Related guides on PDFRobin
+            More tools on PDFRobin
           </h2>
           <ul className={`mt-4 list-disc space-y-2 pl-5 ${bodyText}`}>
             {content.internalLinks.map((link) => (

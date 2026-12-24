@@ -22,6 +22,8 @@ const toolContent = JSON.parse(
   readFileSync(path.join(root, "src/lib/tool-content.json"), "utf8")
 );
 
+const guides = JSON.parse(readFileSync(path.join(root, "src/lib/guides.json"), "utf8"));
+
 const SITE_NAME = "PDFRobin";
 const DEFAULT_TITLE = "PDFRobin — 38 Free PDF Tools That Don’t Keep Your Files";
 const DEFAULT_DESCRIPTION =
@@ -283,6 +285,63 @@ function staticBody(meta) {
   );
 }
 
+const guideLinks = (list) =>
+  `<ul>${list.map((g) => `<li><a href="/guides/${esc(g.slug)}">${esc(g.title)}</a></li>`).join("")}</ul>`;
+
+function guidesIndexBody() {
+  return (
+    siteHeader() +
+    `<main><h1>PDF Guides</h1>` +
+    `<p>Practical, tested advice for everyday PDF jobs, written by the team that builds PDFRobin’s tools.</p>` +
+    guides
+      .map(
+        (g) =>
+          `<h2><a href="/guides/${esc(g.slug)}">${esc(g.title)}</a></h2><p>${esc(g.description)}</p>` +
+          `<p>${esc(g.author)} · ${esc(g.published)} · ${g.readMinutes} min read</p>`
+      )
+      .join("") +
+    `</main>` +
+    toolsNav() +
+    siteFooter()
+  );
+}
+
+function guideBody(guide) {
+  return (
+    siteHeader() +
+    `<main><h1>${esc(guide.title)}</h1>` +
+    `<p>By ${esc(guide.author)} · ${esc(guide.published)} · ${guide.readMinutes} min read</p>` +
+    guide.sections
+      .map(
+        (s) =>
+          (s.heading ? `<h2>${esc(s.heading)}</h2>` : "") +
+          (s.paragraphs ?? []).map((p) => `<p>${esc(p)}</p>`).join("") +
+          (s.list ? `<ul>${s.list.map((li) => `<li>${esc(li)}</li>`).join("")}</ul>` : "")
+      )
+      .join("") +
+    `<h2>More guides</h2>` +
+    guideLinks(guides.filter((g) => g.slug !== guide.slug)) +
+    `</main>` +
+    toolsNav() +
+    siteFooter()
+  );
+}
+
+function guideGraph(guide) {
+  const url = `${siteUrl}/guides/${guide.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: guide.title,
+    description: guide.description,
+    url,
+    mainEntityOfPage: url,
+    datePublished: guide.published,
+    author: { "@type": "Organization", name: guide.author },
+    publisher: { "@type": "Organization", name: SITE_NAME, url: siteUrl },
+  };
+}
+
 function writePage(route, meta, graph, { noindex = false, file, body = "" } = {}) {
   const html = base.replace(
     /<\/head>/i,
@@ -308,6 +367,26 @@ for (const [route, tool] of Object.entries(toolContent)) {
     body: toolBody(tool),
   });
   urls.push({ route, priority: "0.9", changefreq: "monthly" });
+}
+
+writePage(
+  "/guides",
+  {
+    title: `PDF Guides | ${SITE_NAME}`,
+    description:
+      "Practical guides to everyday PDF jobs: converting, compressing, signing, merging and making scans searchable.",
+  },
+  null,
+  { body: guidesIndexBody() }
+);
+urls.push({ route: "/guides", priority: "0.7", changefreq: "weekly" });
+
+for (const guide of guides) {
+  const route = `/guides/${guide.slug}`;
+  writePage(route, { title: `${guide.title} | ${SITE_NAME}`, description: guide.description }, guideGraph(guide), {
+    body: guideBody(guide),
+  });
+  urls.push({ route, priority: "0.7", changefreq: "monthly" });
 }
 
 writePage(
