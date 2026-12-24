@@ -15,8 +15,8 @@ export async function convertPdfToWordLocal(
     mediaType: PDF_MEDIA,
     kind: "pdf-to-word",
     onProgress,
-    uploadingMessage: "Uploading PDF to CloudConvert…",
-    convertingMessage: "Converting with CloudConvert…",
+    uploadingMessage: "Preparing your PDF…",
+    convertingMessage: "Converting…",
   });
   const repaired = await repairDocxRules(result.blob);
   const cover = await coverTask;

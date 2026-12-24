@@ -128,7 +128,7 @@ function buildHealthMessage(checks?: ConversionHealth["checks"]): string | undef
   if (!checks) return undefined;
   const issues: string[] = [];
   if (checks.cloudconvert === false) {
-    issues.push("CloudConvert is not configured");
+    issues.push("The conversion service is not configured");
   }
   if (checks.libreOffice === false) {
     issues.push("LibreOffice is not installed");

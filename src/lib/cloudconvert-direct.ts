@@ -51,7 +51,7 @@ function bridgeCall(payload: Record<string, unknown>): Promise<ArrayBuffer | und
     const id = `convert-${Date.now()}-${Math.random().toString(16).slice(2)}`;
     const timer = window.setTimeout(() => {
       cleanup();
-      reject(new Error("CloudConvert transfer timed out."));
+      reject(new Error("Conversion transfer timed out."));
     }, 5 * 60 * 1000);
 
     const onMessage = (event: MessageEvent) => {
@@ -66,7 +66,7 @@ function bridgeCall(payload: Record<string, unknown>): Promise<ArrayBuffer | und
       if (data?.type !== "convert-transfer-result" || data.id !== id) return;
       cleanup();
       if (!data.ok) {
-        reject(new Error(data.error || "CloudConvert transfer failed."));
+        reject(new Error(data.error || "Conversion transfer failed."));
         return;
       }
       resolve(data.body);
@@ -87,7 +87,7 @@ function bridgeCall(payload: Record<string, unknown>): Promise<ArrayBuffer | und
     });
     iframe.addEventListener("error", () => {
       cleanup();
-      reject(new Error("Could not open the CloudConvert transfer bridge."));
+      reject(new Error("Could not open the conversion transfer bridge."));
     });
     document.body.appendChild(iframe);
   });
@@ -106,7 +106,7 @@ async function postFile(
   try {
     const res = await fetch(uploadUrl, { method: "POST", body: form });
     if (res.ok) return;
-    throw new Error(`CloudConvert upload failed (HTTP ${res.status})`);
+    throw new Error(`Conversion upload failed (HTTP ${res.status})`);
   } catch {
     await bridgeCall({ action: "post", url: uploadUrl, parameters, body: file });
   }
@@ -116,10 +116,10 @@ async function getFile(downloadUri: string): Promise<Blob> {
   try {
     const res = await fetch(downloadUri);
     if (res.ok) return await res.blob();
-    throw new Error(`CloudConvert download failed (HTTP ${res.status})`);
+    throw new Error(`Conversion download failed (HTTP ${res.status})`);
   } catch {
     const body = await bridgeCall({ action: "get", url: downloadUri });
-    if (!body) throw new Error("CloudConvert download returned an empty file.");
+    if (!body) throw new Error("Conversion download returned an empty file.");
     return new Blob([body]);
   }
 }
@@ -156,7 +156,7 @@ async function waitForJob(
     const status = await postJson<StatusResponse>(
       convertApiUrl("status"),
       { jobId },
-      "CloudConvert conversion failed"
+      "Conversion conversion failed"
     );
     if (status.state === "done" && status.downloadUri) return status.downloadUri;
 
@@ -164,7 +164,7 @@ async function waitForJob(
     onProgress?.(progress, message);
     await new Promise((resolve) => setTimeout(resolve, POLL_MS));
   }
-  throw serviceErrorFromResponse(504, "CloudConvert took too long to convert this file.");
+  throw serviceErrorFromResponse(504, "Conversion took too long to convert this file.");
 }
 
 export async function convertFileViaCloudConvert(options: {
@@ -183,10 +183,10 @@ export async function convertFileViaCloudConvert(options: {
       filename: options.file.name,
       kind: options.kind === "word-to-pdf" ? "word" : "pdf",
     },
-    "Could not start CloudConvert conversion"
+    "Could not start the conversion"
   );
   if (!asset.jobId || !asset.uploadUrl) {
-    throw new Error("CloudConvert did not return an upload URL.");
+    throw new Error("Conversion did not return an upload URL.");
   }
 
   options.onProgress?.(20, options.uploadingMessage);

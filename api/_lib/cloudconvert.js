@@ -39,7 +39,7 @@ function requireKey() {
   const key = apiKey();
   if (!key) {
     throw new CloudConvertError(
-      "CloudConvert is not configured. Set CLOUDCONVERT_API_KEY on the deployment.",
+      "The conversion service is not configured. Set CLOUDCONVERT_API_KEY on the deployment.",
       503
     );
   }
@@ -75,8 +75,8 @@ async function ccFetch(url, options) {
     const detail = await ccMessage(res);
     throw new CloudConvertError(
       res.status === 401 || res.status === 403
-        ? `CloudConvert rejected the API key${detail ? `: ${detail}` : "."}`
-        : `CloudConvert request failed (HTTP ${res.status})${detail ? `: ${detail}` : ""}`,
+        ? `The conversion service rejected the API key${detail ? `: ${detail}` : "."}`
+        : `The conversion service request failed (HTTP ${res.status})${detail ? `: ${detail}` : ""}`,
       res.status === 401 || res.status === 403 ? 503 : 502
     );
   }
@@ -105,7 +105,7 @@ export async function createUploadJob(inputFormat, outputFormat) {
   const importTask = (job.tasks || []).find((task) => task.operation === "import/upload");
   const form = importTask?.result?.form;
   if (!job.id || !form?.url || !form.parameters) {
-    throw new CloudConvertError("CloudConvert did not return an upload URL.", 502);
+    throw new CloudConvertError("The conversion service did not return an upload URL.", 502);
   }
   return {
     jobId: job.id,
@@ -132,7 +132,7 @@ function jobError(job) {
   const failed = (job.tasks || []).find(
     (task) => task.status === "error" || task.status === "failed"
   );
-  return failed?.message || job.message || "CloudConvert could not convert this file.";
+  return failed?.message || job.message || "The conversion service could not convert this file.";
 }
 
 /** One poll. Returns {state: "running"} or {state: "done", downloadUri}. */
@@ -144,7 +144,7 @@ export async function pollJob(jobId) {
     const downloadUri = pickDownload(job);
     if (!downloadUri) {
       throw new CloudConvertError(
-        "CloudConvert finished the job but returned no download URL.",
+        "The conversion service finished the job but returned no download URL.",
         502
       );
     }

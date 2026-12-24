@@ -1,6 +1,6 @@
 <!doctype html>
 <meta charset="utf-8" />
-<title>CloudConvert transfer</title>
+<title>File transfer</title>
 <script>
   window.addEventListener("message", async (event) => {
     if (event.origin !== window.location.origin) return;
@@ -38,7 +38,7 @@
         );
         return;
       }
-      throw new Error("Unknown CloudConvert transfer action");
+      throw new Error("Unknown transfer action");
     } catch (error) {
       reply({ ok: false, error: error instanceof Error ? error.message : String(error) });
     }

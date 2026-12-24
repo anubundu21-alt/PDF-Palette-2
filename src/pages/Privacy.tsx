@@ -12,7 +12,7 @@ const Privacy = () => (
       <p>
         We do not ask you to sign up. We do not take your documents as customer data. Most tools process
         files in your browser. PDF to Word, Word to PDF, PDF to PowerPoint, PDF to Excel, and OCR PDF send the file to a
-        third-party conversion service (named below). PDFRobin does not keep a copy. We do not sell personal information, because
+        conversion service for processing only. PDFRobin does not keep a copy. We do not sell personal information, because
         we do not run a customer database of people or files.
       </p>
     </section>
@@ -47,23 +47,10 @@ const Privacy = () => (
       </p>
       <p>
         Five tools are the exception: PDF to Word, Word to PDF, PDF to Excel, PDF to PowerPoint, and OCR PDF.
-        For these, your browser uploads the file to a conversion service, which converts it and returns the
-        result. HTML to PDF also uses a service when you paste a web address instead of uploading a file. These
-        services are:
-      </p>
-      <ul>
-        <li>
-          <a href="https://cloudconvert.com/privacy" target="_blank" rel="noopener noreferrer">CloudConvert</a>{" "}
-          (PDF to Word and Word to PDF)
-        </li>
-        <li>
-          <a href="https://www.ilovepdf.com/help/privacy" target="_blank" rel="noopener noreferrer">iLovePDF</a>{" "}
-          (PDF to Excel, PDF to PowerPoint, OCR PDF, and HTML to PDF from a URL)
-        </li>
-      </ul>
-      <p>
-        Each service handles the file under its own privacy policy, linked above, and deletes it after
-        processing according to that policy. PDFRobin does not store the file or the result.
+        For these, the file is sent to a conversion service, which converts it and returns the result. HTML to
+        PDF also uses this service when you paste a web address instead of uploading a file. The file is used
+        only to produce your download and is deleted after processing. PDFRobin does not store the file or the
+        result.
       </p>
     </section>
     <section>
@@ -120,9 +107,9 @@ const Privacy = () => (
       <h2>Third parties</h2>
       <p>
         Script libraries (PDF, Office, OCR, and similar) load as part of the web app so processing can happen
-        in your browser. PDF to Word and Word to PDF share the file with CloudConvert; PDF to PowerPoint, PDF to Excel, and OCR PDF
-        share it with iLovePDF (see “Where your files are processed”). The HTML to PDF URL path uses iLovePDF only
-        to fetch and render that page.
+        in your browser. PDF to Word, Word to PDF, PDF to PowerPoint, PDF to Excel, and OCR PDF share the file with a conversion
+        service for processing only (see “Where your files are processed”). The HTML to PDF URL path uses the
+        conversion service only to fetch and render that page.
         Advertising and affiliate partners receive only what their own scripts or landing pages collect when
         you interact with those offers — not the documents you process in PDF tools.
       </p>

@@ -116,7 +116,7 @@ const featureConfig: Record<
     maxFiles: 1,
     minFiles: 1,
     cta: "Convert to PDF",
-    hint: "Upload a .doc or .docx file. CloudConvert converts it to a PDF that keeps fonts, tables, images and page layout.",
+    hint: "Upload a .doc or .docx file. We convert it to a PDF that keeps fonts, tables, images and page layout.",
   },
   "word-to-pdf-ilove": {
     accept: {
@@ -133,7 +133,7 @@ const featureConfig: Record<
     maxFiles: 1,
     minFiles: 1,
     cta: "Convert to Word",
-    hint: "Upload a PDF. CloudConvert converts it to an editable Word (.docx) file, keeping fonts, tables, images and page layout.",
+    hint: "Upload a PDF. We convert it to an editable Word (.docx) file, keeping fonts, tables, images and page layout.",
   },
   "pdf-to-word-new": {
     accept: { "application/pdf": [".pdf"] },

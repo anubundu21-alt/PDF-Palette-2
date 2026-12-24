@@ -15,7 +15,7 @@ export async function convertWordToPdfLocal(
     mediaType: mediaTypeForWord(file.name),
     kind: "word-to-pdf",
     onProgress,
-    uploadingMessage: "Uploading document to CloudConvert…",
-    convertingMessage: "Converting with CloudConvert…",
+    uploadingMessage: "Preparing your document…",
+    convertingMessage: "Converting…",
   });
 }

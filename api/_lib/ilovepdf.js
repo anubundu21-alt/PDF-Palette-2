@@ -56,7 +56,7 @@ export function makeJwt() {
   const pub = publicKey();
   if (!pub) {
     throw new ILovePdfError(
-      "iLovePDF is not configured. Set ILOVEPDF_PUBLIC_KEY on the deployment.",
+      "The conversion service is not configured. Set ILOVEPDF_PUBLIC_KEY on the deployment.",
       503
     );
   }
@@ -91,7 +91,7 @@ export async function authToken() {
   const body = await res.json().catch(() => ({}));
   if (!res.ok || !body.token) {
     throw new ILovePdfError(
-      body.message || "iLovePDF rejected the public key.",
+      body.message || "The conversion service rejected the public key.",
       res.status === 401 || res.status === 403 ? 503 : 502
     );
   }
@@ -117,7 +117,7 @@ async function readError(res) {
 export async function startTool(tool, token) {
   const name = String(tool || "").trim();
   if (!/^[a-z0-9_]{2,40}$/i.test(name)) {
-    throw new ILovePdfError("Invalid iLovePDF tool name.", 400);
+    throw new ILovePdfError("Invalid conversion tool name.", 400);
   }
   const res = await fetch(`https://${API_HOST}/v1/start/${name}`, {
     headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
@@ -137,7 +137,7 @@ export async function startTool(tool, token) {
     };
   }
   if (!body.server || !body.task) {
-    return { ok: false, status: 502, message: "iLovePDF did not return a worker." };
+    return { ok: false, status: 502, message: "The conversion service did not return a worker." };
   }
   return { ok: true, server: body.server, task: body.task, remaining: body.remaining_credits };
 }
@@ -293,7 +293,7 @@ export function assertWorkerHost(server) {
     .split("/")[0]
     .toLowerCase();
   if (!/^[a-z0-9-]+(?:\.[a-z0-9-]+)*\.ilovepdf\.com$/.test(host)) {
-    throw new ILovePdfError("Invalid iLovePDF worker host.", 400);
+    throw new ILovePdfError("Invalid conversion worker host.", 400);
   }
   return host;
 }
@@ -301,7 +301,7 @@ export function assertWorkerHost(server) {
 export function assertTaskId(task) {
   const id = String(task || "").trim();
   if (!/^[A-Za-z0-9]{16,200}$/.test(id)) {
-    throw new ILovePdfError("Invalid iLovePDF task id.", 400);
+    throw new ILovePdfError("Invalid conversion task id.", 400);
   }
   return id;
 }
@@ -309,7 +309,7 @@ export function assertTaskId(task) {
 export function assertSessionToken(value) {
   const token = String(value || "").trim();
   if (!/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(token)) {
-    throw new ILovePdfError("Invalid iLovePDF session.", 400);
+    throw new ILovePdfError("Invalid conversion session.", 400);
   }
   return token;
 }
@@ -317,7 +317,7 @@ export function assertSessionToken(value) {
 export function assertServerFilename(name) {
   const value = String(name || "").trim();
   if (!/^[A-Za-z0-9._-]{16,200}$/.test(value)) {
-    throw new ILovePdfError("Invalid iLovePDF upload name.", 400);
+    throw new ILovePdfError("Invalid conversion upload name.", 400);
   }
   return value;
 }
