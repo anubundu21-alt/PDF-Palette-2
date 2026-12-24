@@ -26,6 +26,12 @@ const About = () => (
         discards in-memory work.
       </p>
     </section>
+    <section>
+      <h2>Contact</h2>
+      <p>
+        Questions or feedback: <a href="mailto:support@pdfrobin.com">support@pdfrobin.com</a>.
+      </p>
+    </section>
   </LegalPage>
 );
 

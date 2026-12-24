@@ -33,7 +33,8 @@ const Privacy = () => (
         <li>A contact form or newsletter signup on this site</li>
       </ul>
       <p>
-        You do not need to provide personal information to merge, convert, compress, OCR, or otherwise use
+        If you email us, we use your address and message only to reply, and delete them when they are no
+        longer needed. You do not need to provide personal information to merge, convert, compress, OCR, or otherwise use
         the in-browser tools.
       </p>
     </section>
@@ -139,8 +140,8 @@ const Privacy = () => (
     <section>
       <h2>Questions</h2>
       <p>
-        See <Link to="/contact">Contact</Link>. Please do not send confidential documents to public issue
-        trackers.
+        Email <a href="mailto:support@pdfrobin.com">support@pdfrobin.com</a> or see{" "}
+        <Link to="/contact">Contact</Link>. Please do not send confidential documents by email.
       </p>
     </section>
   </LegalPage>
