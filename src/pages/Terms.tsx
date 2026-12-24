@@ -19,8 +19,8 @@ const Terms = () => (
       <p>
         We provide tools such as convert, merge, split, compress, OCR, and related utilities. Most processing
         happens on your device. As described in the <Link to="/privacy">Privacy Policy</Link>, a few tools
-        (PDF to Word, Word to PDF, and HTML to PDF from a URL) send a file or page address for conversion
-        only — PDFRobin does not store it. We do not offer document storage, user accounts, or a hosted
+        (PDF to Word, Word to PDF, PDF to Excel, PDF to PowerPoint, OCR PDF, and HTML to PDF from a URL) send a
+        file or page address to a third-party conversion service for conversion only — PDFRobin does not store it. We do not offer document storage, user accounts, or a hosted
         filing system.
       </p>
       <p>

@@ -5,14 +5,14 @@ const Privacy = () => (
   <LegalPage
     title="Privacy Policy"
     description="PDFRobin does not collect customer accounts or keep the files you process. This page explains what does and does not happen when you use the site."
-        updated="9 September 2026"
+        updated="24 December 2026"
   >
     <section>
       <h2>The short version</h2>
       <p>
         We do not ask you to sign up. We do not take your documents as customer data. Most tools process
-        files in your browser. PDF to Word, Word to PDF, PDF to PowerPoint, PDF to Excel, and OCR PDF send the file to a conversion
-        service. PDFRobin does not keep a copy. We do not sell personal information, because
+        files in your browser. PDF to Word, Word to PDF, PDF to PowerPoint, PDF to Excel, and OCR PDF send the file to a
+        third-party conversion service (named below). PDFRobin does not keep a copy. We do not sell personal information, because
         we do not run a customer database of people or files.
       </p>
     </section>
@@ -45,6 +45,26 @@ const Privacy = () => (
         Closing the tab ends that in-memory work. We do not receive a copy of those files to store, index, or
         train models on.
       </p>
+      <p>
+        Five tools are the exception: PDF to Word, Word to PDF, PDF to Excel, PDF to PowerPoint, and OCR PDF.
+        For these, your browser uploads the file to a conversion service, which converts it and returns the
+        result. HTML to PDF also uses a service when you paste a web address instead of uploading a file. These
+        services are:
+      </p>
+      <ul>
+        <li>
+          <a href="https://cloudconvert.com/privacy" target="_blank" rel="noopener noreferrer">CloudConvert</a>{" "}
+          (PDF to Word and Word to PDF)
+        </li>
+        <li>
+          <a href="https://www.ilovepdf.com/help/privacy" target="_blank" rel="noopener noreferrer">iLovePDF</a>{" "}
+          (PDF to Excel, PDF to PowerPoint, OCR PDF, and HTML to PDF from a URL)
+        </li>
+      </ul>
+      <p>
+        Each service handles the file under its own privacy policy, linked above, and deletes it after
+        processing according to that policy. PDFRobin does not store the file or the result.
+      </p>
     </section>
     <section>
       <h2>What your browser may store on your device</h2>
@@ -60,15 +80,27 @@ const Privacy = () => (
         The website is hosted on infrastructure that typically records ordinary web-server metadata when a page
         is requested (for example an IP address, browser user-agent, and the URL requested). Those logs exist
         to operate and secure the site. They are not a PDFRobin customer database, and they are not used to
-        identify you in order to market to you. We do not attach those logs to the files you process in tools,
-        because those files are not uploaded to us.
+        identify you in order to market to you. We do not attach those logs to the files you process in tools.
+        Files are not stored on PDFRobin's servers; the five tools listed above pass the file directly to a
+        conversion service.
       </p>
     </section>
     <section>
       <h2>Cookies, ads, and analytics</h2>
       <p>
-        PDFRobin may show advertisements through Google AdSense (or a similar network) once approved.
-        Those partners can use cookies or similar technologies to serve and measure ads. We do not use an
+        PDFRobin may show advertisements through Google AdSense. Third-party vendors, including Google, use
+        cookies to serve ads based on a user’s prior visits to this website or other websites. Google’s use of
+        advertising cookies enables it and its partners to serve ads to our users based on their visit to this
+        site and/or other sites on the Internet. You may opt out of personalized advertising by visiting{" "}
+        <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Ads Settings</a>.
+        You can also learn how Google uses data at{" "}
+        <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">
+          How Google uses information from sites that use its services
+        </a>
+        . No other ad network serves ads on PDFRobin. If we add one, we will name it here.
+      </p>
+      <p>
+        We do not use an
         in-app analytics product that tracks which documents you open. When you download a result we count
         one download for that tool and the country your request came from (looked up by our hosting provider);
         we do not store your IP address, the file, its name, or anything that identifies you. Your browser and hosting provider may
@@ -88,8 +120,9 @@ const Privacy = () => (
       <h2>Third parties</h2>
       <p>
         Script libraries (PDF, Office, OCR, and similar) load as part of the web app so processing can happen
-        in your browser. PDF to Word, Word to PDF, PDF to PowerPoint, PDF to Excel, and OCR PDF share the file with a conversion
-        service. The HTML to PDF URL path uses the conversion service only to fetch and render that page.
+        in your browser. PDF to Word and Word to PDF share the file with CloudConvert; PDF to PowerPoint, PDF to Excel, and OCR PDF
+        share it with iLovePDF (see “Where your files are processed”). The HTML to PDF URL path uses iLovePDF only
+        to fetch and render that page.
         Advertising and affiliate partners receive only what their own scripts or landing pages collect when
         you interact with those offers — not the documents you process in PDF tools.
       </p>

@@ -51,11 +51,19 @@
       ]
     }
   ],
-  "rewrites": [
-    { "source": "/admin", "destination": "/api/admin" },
+  "redirects": [
     {
-      "source": "/((?!api/|assets/|gs-wasm/|libre-wasm/|tesseract/|.*\\..*).*)",
-      "destination": "/index.html"
-    }
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.pdfrobin.com" }],
+      "destination": "https://pdfrobin.com/:path*",
+      "permanent": true
+    },
+    { "source": "/premium", "destination": "/", "permanent": true },
+    { "source": "/pdf-to-word-ilove", "destination": "/pdf-to-word", "permanent": true },
+    { "source": "/pdf-to-word-new", "destination": "/pdf-to-word", "permanent": true },
+    { "source": "/word-to-pdf-new", "destination": "/word-to-pdf", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/admin", "destination": "/api/admin" }
   ]
 }

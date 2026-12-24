@@ -6,7 +6,7 @@ const features = [
     icon: ShieldCheck,
     title: "Private by design",
     description:
-      "All tools use browser-based processing. Your files are handled in your tab — see our Privacy Policy.",
+      "Most tools run in your browser. PDF to Word, Word to PDF, PDF to Excel, PDF to PowerPoint and OCR use a conversion service, which does not keep your file — see our Privacy Policy.",
     // Vivid emerald
     iconColor: "#00C853",
     iconBg: "rgba(0, 200, 83, 0.18)",
