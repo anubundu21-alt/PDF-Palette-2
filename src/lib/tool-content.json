@@ -17,11 +17,11 @@
     "slug": "pdf-to-word",
     "intro": "Wondering how to edit a pdf file without recreating it? PDFRobin's free PDF to Word feature takes seemingly locked pdf and makes it into an editable .docx file that you can edit using Microsoft Word, Google Docs, LibreOffice Writer.\n\nUse it on this page to upload the file and convert it. Just download it when it's done. You don't need to create an account, nothing is installed on your computer. The file is sent for conversion so the layout can be rebuilt properly. PDFRobin does not retain your file after the download is ready.\n\nPDF to Word is perfect for reports, letters, CV, proposals when you need to create paragraphs and not just a flat screenshot.",
     "steps": [
-      "Open the PDF to Word tool and drop your PDF onto the upload area, or click to choose a file.",
-      "Confirm the file name, then start the conversion.",
-      "Wait while the document is processed—conversion may leave the browser for this tool.",
-      "Download the .docx when it is ready.",
-      "Open the file in Word, Google Docs, or LibreOffice and make your edits."
+      "Access the PDF to Word tool. Upload your PDF document by dragging and dropping it into the upload box. Or select the file.",
+      "Check the file name. Begin the conversion.",
+      "Let the document process. Note that for this tool the file is sent for conversion.",
+      "Once complete, download the .docx file.",
+      "Edit your file. Open the .docx in Word or Google Docs or LibreOffice."
     ],
     "sections": [
       {
