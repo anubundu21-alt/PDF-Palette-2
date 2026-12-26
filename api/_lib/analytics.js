@@ -29,11 +29,20 @@ export function storageConfigured() {
 export async function redis(commands) {
   const cfg = redisConfig();
   if (!cfg) throw Object.assign(new Error("Analytics storage is not configured."), { statusCode: 503 });
-  const res = await fetch(`${cfg.url}/pipeline`, {
-    method: "POST",
-    headers: { authorization: `Bearer ${cfg.token}`, "content-type": "application/json" },
-    body: JSON.stringify(commands),
-  });
+  let res;
+  try {
+    res = await fetch(`${cfg.url}/pipeline`, {
+      method: "POST",
+      headers: { authorization: `Bearer ${cfg.token}`, "content-type": "application/json" },
+      body: JSON.stringify(commands),
+    });
+  } catch (error) {
+    // Node reports only "fetch failed"; the real reason (DNS, refused, TLS) is in `cause`.
+    let host = cfg.url;
+    try { host = new URL(cfg.url).host; } catch { /* keep raw */ }
+    const why = error.cause?.code || error.cause?.message || error.message;
+    throw new Error(`Cannot reach analytics storage at ${host} (${why})`);
+  }
   if (!res.ok) throw new Error(`Analytics storage error (${res.status})`);
   const out = await res.json();
   return out.map((r) => {
