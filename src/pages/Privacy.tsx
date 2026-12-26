@@ -8,7 +8,6 @@ const Privacy = () => (
         updated="26 December 2026"
   >
     <section>
-      <h2>The short version</h2>
       <p>
         So you're not required to register. We don't treat your documents as customer data. Most of the tools operate in your browser. Only the ones for PDF to Word, Word to PDF, PDF to PowerPoint, PDF to Excel and OCR PDF transfer your file to the conversion service to be worked on. PDFRobin does not retain a copy. We don't trade personal data as we have no customer database of people or files.
       </p>
