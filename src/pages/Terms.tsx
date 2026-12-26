@@ -5,7 +5,7 @@ const Terms = () => (
   <LegalPage
     title="Terms of Service"
     description="These terms govern use of the PDFRobin website and its in-browser tools. By using the site, you agree to them."
-    updated="7 September 2026"
+    updated="26 December 2026"
   >
     <section>
       <h2>Agreement</h2>
@@ -17,23 +17,23 @@ const Terms = () => (
     <section>
       <h2>The service</h2>
       <p>
-        We provide tools such as convert, merge, split, compress, OCR, and related utilities. Most processing
-        happens on your device. As described in the <Link to="/privacy">Privacy Policy</Link>, a few tools
-        (PDF to Word, Word to PDF, PDF to Excel, PDF to PowerPoint, OCR PDF, and HTML to PDF from a URL) send a
-        file or page address to a third-party conversion service for conversion only — PDFRobin does not store it. We do not offer document storage, user accounts, or a hosted
-        filing system.
+        Our tools include convert, merge, split, compress, OCR, and other document utilities. Most of the
+        document processing is done on your device, not on PDFRobin. A few tools (PDF to Word, Word to PDF,
+        PDF to Excel, PDF to PowerPoint, OCR PDF, and HTML to PDF from a URL) send the file or page address to
+        a conversion service for conversion only, as described in the <Link to="/privacy">Privacy Policy</Link>;
+        PDFRobin does not store it. We don’t have document storage, user accounts, or any hosted filing system.
       </p>
       <p>
-        Output quality depends on the input file. Conversions, OCR, and layout reconstruction are best-effort.
-        They may be incomplete or inaccurate. You are responsible for checking results before you rely on them.
+        The quality of the output will vary depending on the input file. Results may be incomplete or
+        incorrect. It’s your responsibility to validate the results before using them.
       </p>
     </section>
     <section>
       <h2>Your files and your responsibility</h2>
       <p>
-        You keep whatever rights you already have in files you process. Using a tool does not transfer ownership
-        of your documents to us. Because we do not take those files as customer data, we also cannot recover a
-        file you did not download.
+        You retain all of your existing rights for files you process. We are not taking ownership of your
+        documents by you using our tools. Since we aren’t treating those files as customer data, we’re not able
+        to restore a file that you didn’t download.
       </p>
       <p>You agree to use the tools only with content you are allowed to process, and only for lawful purposes. You must not use the site to:</p>
       <ul>
@@ -46,22 +46,22 @@ const Terms = () => (
     <section>
       <h2>No accounts</h2>
       <p>
-        There is nothing to register for. If we add accounts later, additional terms will be posted before that
-        feature is offered.
+        There’s nothing to sign up for. If we were to implement accounts, we’d post any additional terms before
+        we offered that feature.
       </p>
     </section>
     <section>
       <h2>Availability</h2>
       <p>
-        The site is provided “as is” and “as available.” Tools may change, break, or be withdrawn. We do not
-        promise uninterrupted access, a particular conversion speed, or that a given file will succeed.
+        This site is provided “as is” and “as available.” Features might change or break. We don’t guarantee
+        uptime, conversion speed, or that any file will succeed.
       </p>
     </section>
     <section>
       <h2>Intellectual property</h2>
       <p>
-        The PDFRobin name, site design, and original code of the application are protected as applicable.
-        Third-party libraries retain their own licenses. Your documents remain yours.
+        The PDFRobin name, site, and original application code are copyrighted as appropriate. Other libraries
+        are licensed under their own terms. You keep your documents.
       </p>
     </section>
     <section>
@@ -81,23 +81,22 @@ const Terms = () => (
         limitations apply to the maximum extent allowed.
       </p>
       <p>
-        Because files are processed on your device and we do not store them, we cannot restore a document you
-        closed without downloading.
+        Because we do not store your files, we cannot restore a document you closed without downloading.
       </p>
     </section>
     <section>
       <h2>Advertising and affiliate offers</h2>
       <p>
-        The site may display ads (including Google AdSense) and affiliate partner links (such as hosting
-        offers). Ads help keep the tools free. Affiliate links may earn us a commission if you purchase —
-        at no extra cost to you. Third-party sites have their own terms.
+        You might see ads (including Google AdSense) and affiliate partner offers (for example, hosting deals).
+        The ads help cover the cost of the free tools. If you buy something through our affiliate links, we
+        might get a commission at no additional cost to you. Check each third-party site for its own terms.
       </p>
     </section>
     <section>
       <h2>Changes</h2>
       <p>
-        We may update these terms. The “Last updated” date will change when we do. Continued use after an
-        update means you accept the revised terms.
+        We can change these terms. When we do, we’ll change the “Last updated” date. Your continued use of the
+        site after a change means that you accept the updated terms.
       </p>
     </section>
     <section>
