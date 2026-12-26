@@ -8,54 +8,40 @@ const About = () => (
     <section>
       <h2>What we build</h2>
       <p>
-        PDFRobin started as a practical toolkit for everyday document work: turning a Word file into a PDF,
-        merging a handful of scans, extracting pages, or making a scanned PDF searchable. The product is the
-        tools themselves — not a document cloud, not a filing cabinet, and not a place to store your files.
+        PDFRobin is a "handy swiss-knife" for everyday document use-cases. You want to convert Word to PDF, you want to merge several scans, extract some pages, or index scanned pdf. We offer the tools, you get the product. Not a document cloud. Not a filing cabinet. Not a file storage.
       </p>
       <p>
-        Almost every tool processes files on your device. You choose a file, the browser does the work, and you
-        download the result. We do not operate user accounts, and we do not keep a customer database of the
-        documents you open in the app.
+        The tools process most of the files right on your device. Select a file and download. No user accounts. No customer database for the documents you open using the app.
       </p>
     </section>
     <section>
       <h2>Who runs PDFRobin</h2>
       <p>
-        PDFRobin is an independent project, built and maintained under the PDFRobin name. We are not part of a
-        larger software company, and the site is supported by advertising and partner offers rather than subscriptions, so every tool
-        stays free to use without an account.
+        PDFRobin is an independent project. It is developed and maintained under the brand name "PDFRobin". We are not an arm of any software company and No subscription and all the tools are free to use without an account.
       </p>
     </section>
     <section>
       <h2>Why we built it</h2>
       <p>
-        Most free PDF websites ask you to upload every file, create an account, or pay to remove limits. We
-        wanted the everyday jobs (merging, compressing, signing, converting) to be quick, free, and private
-        by default, so most tools do their work inside your browser and nothing is kept afterwards.
+        With most free PDF sites, it does not force you to upload all your files. Or create an account. Or pay to unlock things. We just wanted the common use cases (merge, compress, sign, convert) to be fast, free and private by default, so for the most part these tools operate in your browser and there's no lingering.
       </p>
     </section>
     <section>
       <h2>How we test the tools</h2>
       <p>
-        Before a tool or a change goes live, we run it on real documents: scanned contracts, multi-column
-        reports, CVs with sidebars, slide decks, spreadsheets, and long books. We then check the result
-        against the original rather than judging it by eye: the page count and page sizes, where each line
-        of text sits on the page, whether images and tables came through, and how much the file size changed.
-        When a tool cannot handle a file, such as an encrypted or damaged PDF, it should say so clearly
-        instead of returning a broken download.
+        We test our new tools/updates with actual documents - scanned contracts, reports (with many columns), CVs (with sidebars), presentations, spreadsheets and even large books. We compare the results with the source files to validate pages number, pages size, text positioning, images, tables, file size...
       </p>
       <p>
-        If you find a file that a tool gets wrong, tell us at{" "}
-        <a href="mailto:support@pdfrobin.com">support@pdfrobin.com</a>. Describe the problem rather than
-        sending a confidential document.
+        When a tool is unable to process a file (e.g. password protected or corrupt PDF), it should return a clear error message instead of providing you with a useless file that you can download.
+      </p>
+      <p>
+        If you find that a tool has a mistake with a file, please send it to us at <a href="mailto:support@pdfrobin.com">support@pdfrobin.com</a>. Don't send us a confidential file. Just describe the problem.
       </p>
     </section>
     <section>
       <h2>What we are not</h2>
       <p>
-        We are not a document management platform. We do not offer shared workspaces, billed storage, or
-        “save to your PDFRobin account.” If you need a copy of a result, download it. Closing the tab
-        discards in-memory work.
+        We are not a document management system. We don't support shared workspaces, or paid storage, or "save to your PDFRobin account" or anything like that. If you want to save a copy, download the result. If you close the tab, it'll lose your work in memory.
       </p>
     </section>
     <section>
