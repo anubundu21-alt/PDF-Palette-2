@@ -5,7 +5,7 @@ const Privacy = () => (
   <LegalPage
     title="Privacy Policy"
     description="PDFRobin does not collect customer accounts or keep the files you process. This page explains what does and does not happen when you use the site."
-        updated="24 December 2026"
+        updated="26 December 2026"
   >
     <section>
       <h2>The short version</h2>
