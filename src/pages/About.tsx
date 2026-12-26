@@ -23,7 +23,7 @@ const About = () => (
     <section>
       <h2>Why we built it</h2>
       <p>
-        With most free PDF sites, it does not force you to upload all your files. Or create an account. Or pay to unlock things. We just wanted the common use cases (merge, compress, sign, convert) to be fast, free and private by default, so for the most part these tools operate in your browser and there's no lingering.
+        Most free PDF sites force you to upload all your files. Or create an account. Or pay to unlock things. We just wanted the common use cases (merge, compress, sign, convert) to be fast, free and private by default, so for the most part these tools operate in your browser and there's no lingering.
       </p>
     </section>
     <section>
