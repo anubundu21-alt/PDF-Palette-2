@@ -17,7 +17,7 @@ const Terms = () => (
     <section>
       <h2>The service</h2>
       <p>
-        Our tools include (convert, merge, split, compress, OCR ...) + other stuff. All the document processing tool stuff is done on your device. Not on PDFRobin. We don't have a document storage or user accounts or any hosted-storage type filing system.
+        Our tools include (convert, merge, split, compress, OCR ...) + other stuff. Most of the document processing tool stuff is done on your device. Not on PDFRobin. We don't have a document storage or user accounts or any hosted-storage type filing system.
       </p>
       <p>
         The quality of the output will vary depending on the input file. Results may be incomplete or incorrect.It's your responsibility to validate the results before using them.
