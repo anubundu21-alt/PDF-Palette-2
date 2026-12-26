@@ -10,67 +10,46 @@ const Privacy = () => (
     <section>
       <h2>The short version</h2>
       <p>
-        We do not ask you to sign up. We do not take your documents as customer data. Most tools process
-        files in your browser. PDF to Word, Word to PDF, PDF to PowerPoint, PDF to Excel, and OCR PDF send the file to a
-        conversion service for processing only. PDFRobin does not keep a copy. We do not sell personal information, because
-        we do not run a customer database of people or files.
+        So you're not required to register. We don't treat your documents as customer data. All the tools operate in your browser. Only the ones for PDF to Word, Word to PDF, PDF to PowerPoint, PDF to Excel and OCR PDF transfer your file to the conversion service to be worked on. PDFRobin does not retain a copy. We don't trade personal data as we have no customer database of people or files.
       </p>
     </section>
     <section>
       <h2>Who this policy covers</h2>
       <p>
-        This policy describes the PDFRobin website (the pages and tools on this domain). It is written for
-        how the product works today. If that changes, we will update this page and the “Last updated” date.
+        This policy describes the PDFRobin website (the pages and tools on this domain). It is written for how the product works today. If that changes, we will update this page and the “Last updated” date.
       </p>
     </section>
     <section>
       <h2>Information we do not collect</h2>
-      <p>We do not collect or store:</p>
+      <p>We do not save and collect:</p>
       <ul>
-        <li>Names, email addresses, phone numbers, or billing details as part of using the tools</li>
-        <li>User accounts, passwords, or profiles</li>
-        <li>The contents of PDFs, Word, Excel, PowerPoint, or image files you open in the tools</li>
-        <li>A contact form or newsletter signup on this site</li>
+        <li>Names, emails, phone numbers, billing info when using the tools</li>
+        <li>User accounts, passwords, user profiles</li>
+        <li>PDF, word, excel, powerpoint or image file content for files you open using the tools</li>
+        <li>There is no contact form or newsletter signup on this site.</li>
+        <li>When you email us, we keep only email address and email content for the purpose of replying and then discard it when it's no longer needed.</li>
+        <li>You don't need to give us any personal information to merge, convert, compress, ocr or otherwise use in-browser tools.</li>
       </ul>
-      <p>
-        If you email us, we use your address and message only to reply, and delete them when they are no
-        longer needed. You do not need to provide personal information to merge, convert, compress, OCR, or otherwise use
-        the in-browser tools.
-      </p>
     </section>
     <section>
       <h2>Where your files are processed</h2>
       <p>
-        When you pick a file in a tool, it is read in your browser and processed in memory (and, where the
-        browser requires it, using temporary objects on your device). The download you save is created locally.
-        Closing the tab ends that in-memory work. We do not receive a copy of those files to store, index, or
-        train models on.
+        When you select a file on a tool, the file is read in browser and is processed in memory (and in temporary objects on your device, if that is what browser requires). You save the download that is generated locally. When you close the tab, all the processing in memory stops. We don't get those files to store/index/use in any model.
       </p>
       <p>
-        Five tools are the exception: PDF to Word, Word to PDF, PDF to Excel, PDF to PowerPoint, and OCR PDF.
-        For these, the file is sent to a conversion service, which converts it and returns the result. HTML to
-        PDF also uses this service when you paste a web address instead of uploading a file. The file is used
-        only to produce your download and is deleted after processing. PDFRobin does not store the file or the
-        result.
+        Five tools are the exception: PDF to Word, Word to PDF, PDF to Excel, PDF to PowerPoint, and OCR PDF. For these, the file is sent to a conversion service, which converts it and returns the result. HTML to PDF also uses this service when you paste a web address instead of uploading a file. The file is used only to produce your download and is deleted after processing. PDFRobin does not store the file or the result.
       </p>
     </section>
     <section>
       <h2>What your browser may store on your device</h2>
       <p>
-        The site may remember your theme preference (light or dark) in your browser’s local storage. That
-        setting never leaves your device as an account record. You can clear it with your browser’s site data
-        controls.
+        Your browser local storage might retain your theme preference (dark or light) on the website. This is not an account based info, which means this will not be sent from your device. You can reset the data by using the website data feature of your browser.
       </p>
     </section>
     <section>
       <h2>Hosting and technical logs</h2>
       <p>
-        The website is hosted on infrastructure that typically records ordinary web-server metadata when a page
-        is requested (for example an IP address, browser user-agent, and the URL requested). Those logs exist
-        to operate and secure the site. They are not a PDFRobin customer database, and they are not used to
-        identify you in order to market to you. We do not attach those logs to the files you process in tools.
-        Files are not stored on PDFRobin's servers; the five tools listed above pass the file directly to a
-        conversion service.
+        We use infrastructure that generally captures standard web server information about accessing a web page (eg: ip address, browser user-agent, requested url, etc) when accessing a page. The logs are kept for operation/security of the site. We don't have a PDFRobin customer database. They're not used to track who you are for marketing purposes. They're not tied to the files you're working on within tools. We don't store any files on PDFRobin servers.
       </p>
     </section>
     <section>
@@ -88,53 +67,37 @@ const Privacy = () => (
         . No other ad network serves ads on PDFRobin. If we add one, we will name it here.
       </p>
       <p>
-        We do not use an
-        in-app analytics product that tracks which documents you open. When you download a result we count
-        one download for that tool and the country your request came from (looked up by our hosting provider);
-        we do not store your IP address, the file, its name, or anything that identifies you. Your browser and hosting provider may
-        also use technical cookies required to deliver the site. You can control cookies in your browser
-        settings, and use Google’s ad settings tools where available.
+        We don't have any in-app analytics on which docs you're looking at. We increment a single download for the tool and your country request (as determined by our host provider) whenever you download a result. We do not keep your ip, the file, the file name or anything else which identifies you. We may also set technical cookies required for the site to function as per your browser and your host provider. You can manage cookies in your browser settings. Google has ad settings tools (where available)
       </p>
     </section>
     <section>
       <h2>Affiliate links</h2>
       <p>
-        We may display partner offers (for example web hosting). If you click a link and buy something, we may
-        earn a commission at no extra cost to you. Affiliate partners process purchases on their own sites
-        under their privacy policies.
+        We may have affiliate offers (such as web hosting) displayed. Clicking a link and purchasing may result in a commission to us (without any additional cost to you). All purchases are transacted through our affiliate partner's sites, under their privacy policies.
       </p>
     </section>
     <section>
       <h2>Third parties</h2>
       <p>
-        Script libraries (PDF, Office, OCR, and similar) load as part of the web app so processing can happen
-        in your browser. PDF to Word, Word to PDF, PDF to PowerPoint, PDF to Excel, and OCR PDF share the file with a conversion
-        service for processing only (see “Where your files are processed”). The HTML to PDF URL path uses the
-        conversion service only to fetch and render that page.
-        Advertising and affiliate partners receive only what their own scripts or landing pages collect when
-        you interact with those offers — not the documents you process in PDF tools.
+        PDF, Office, OCR, etc script libraries are all loaded into the web app for processing in your browser. You'll only share the file with a conversion service for processing with PDF to Word, Word to PDF, PDF to PowerPoint, PDF to Excel and OCR PDF. In the HTML to PDF URL, we'll only use the conversion service to retrieve and display that page. For advertising/affiliate partners, they'll only get what their own scripts/landing pages collect when interacting with those offers (not for documents you process in PDF tools).
       </p>
     </section>
     <section>
       <h2>Children</h2>
       <p>
-        The site is a general-purpose utility. We do not knowingly collect personal information from children,
-        and we do not provide features that ask anyone — including children — for personal data.
+        The site is a general-purpose utility. We do not knowingly collect personal information from children, and we do not provide features that ask anyone — including children — for personal data.
       </p>
     </section>
     <section>
       <h2>Your choices</h2>
       <p>
-        Because we do not hold a customer file about you, there is no PDFRobin account to download or delete.
-        You control the files on your device. You can stop using the site at any time.
+        Because we do not hold a customer file about you, there is no PDFRobin account to download or delete. You control the files on your device. You can stop using the site at any time.
       </p>
     </section>
     <section>
       <h2>Changes</h2>
       <p>
-        If we ever start collecting customer data (for example accounts or server-side file storage), we will
-        change this policy before that happens and describe what is collected and why. Until then, treat this
-        page as the accurate description: no customer accounts, no retained document uploads to PDFRobin.
+        If in the future we are going to start keeping any customer information (e.g. accounts or even file storage on server side) then we will update this policy prior to doing so and specifying what info we are keeping and why. Until then assume this page is correct. There are no customer accounts. There are no document uploads we keep in PDFRobin (and there never will be).
       </p>
     </section>
     <section>
